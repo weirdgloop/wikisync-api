@@ -1,7 +1,6 @@
 import { ProfileType } from './enum/ProfileType';
 import DBService from '../services/DBService';
 import PlayerDataJson from '../orm/RunelitePlayerDataJson';
-import { base64Union } from '../util/util';
 
 interface RuneLiteSubmitData {
   username: string;
@@ -10,7 +9,6 @@ interface RuneLiteSubmitData {
     varb: object;
     varp: object;
     level: object;
-    collectionLog?: string;
     collectionLogSlots?: string;
     collectionLogItemCount: number | null;
   }
@@ -51,7 +49,7 @@ class RuneLiteService {
       varbs: data?.value?.varbs || {},
       varps: data?.value?.varps || {},
       levels: data?.value?.skills || {},
-      collectionLog: (data?.value?.collectionLogSlots || data?.value?.collectionLog) ?? '',
+      collectionLog: data?.value?.collectionLogSlots ?? '',
       collectionLogItemCount: data?.value.collectionLogItemCount ?? null,
     };
   }
@@ -74,7 +72,7 @@ class RuneLiteService {
       newPlayerData.username = username;
       newPlayerData.profile = data.profile as ProfileType;
       newPlayerData.value = {
-        varps: {}, varbs: {}, skills: {}, collectionLog: '', collectionLogSlots: '', collectionLogItemCount: null,
+        varps: {}, varbs: {}, skills: {}, collectionLogSlots: '', collectionLogItemCount: null,
       };
     }
 
@@ -93,8 +91,7 @@ class RuneLiteService {
         ...newPlayerData.value.skills,
         ...data.data.level,
       },
-      collectionLog: base64Union(newPlayerData.value?.collectionLog ?? '', data.data?.collectionLog ?? ''),
-      collectionLogSlots: base64Union(newPlayerData.value?.collectionLogSlots ?? '', data.data.collectionLogSlots ?? ''),
+      collectionLogSlots: data.data.collectionLogSlots || newPlayerData.value.collectionLogSlots,
       collectionLogItemCount: data.data.collectionLogItemCount ?? newPlayerData.value.collectionLogItemCount,
     };
 
