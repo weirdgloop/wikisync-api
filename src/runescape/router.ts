@@ -4,6 +4,7 @@ import { LeagueTransformer } from './transformers/LeagueTransformer';
 import { MANIFEST_VERSION, REQUIRED_VARBITS, REQUIRED_VARPS } from './constants';
 import { QuestTransformer } from './transformers/QuestTransformer';
 import { GeneralTransformer } from './transformers/GeneralTransformer';
+import { HideyHoleTransformer } from './transformers/HideyHoleTransformer';
 
 // 0.00 will handle no requests, 0.20 will handle 20% of requests, 1.00 will handle all requests
 const PROPORTION_OF_SUBMIT_REQUESTS_TO_HANDLE = 1.00;
@@ -69,6 +70,7 @@ router.get('/player/:username/:profile', async (req, res) => {
 
     const questCompletion = await QuestTransformer.getQuestCompletionStates(data);
     const leagueTasks = await LeagueTransformer.getLeagueTasks(data);
+    const hideyHoleStates = HideyHoleTransformer.getHideyHoleStates(data);
     const isIronman = GeneralTransformer.isIronman(data);
 
     json = {
@@ -76,6 +78,7 @@ router.get('/player/:username/:profile', async (req, res) => {
       league_tasks: leagueTasks,
       levels: data.levels,
       quests: questCompletion,
+      hidey_holes: hideyHoleStates,
       // -2 is used for completed achievements, see https://developer.runescape.com/rs/game/config/achievementtype.html#achievementprogresstype
       ach: data.ach ? Object.entries(data.ach).filter(([, v]) => v === -2).flatMap(([k]) => k) : null,
       im: isIronman
