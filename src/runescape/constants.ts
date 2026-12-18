@@ -1,10 +1,12 @@
 import { QUEST_VARBITS, QUEST_VARPS } from './transformers/QuestTransformer';
 import { GeneralTransformer } from './transformers/GeneralTransformer';
+import { HIDEY_HOLE_VARBITS } from './transformers/HideyHoleTransformer';
 
-export const MANIFEST_VERSION = 1;
+export const MANIFEST_VERSION = 2;
 
 export const REQUIRED_VARBITS = [
   ...QUEST_VARBITS,
+  ...HIDEY_HOLE_VARBITS,
   GeneralTransformer.IRONMAN_ENABLED_VARBIT,
   GeneralTransformer.HARDCORE_ENABLED_VARBIT,
   GeneralTransformer.GROUP_IRONMAN_ENABLED_VARBIT
